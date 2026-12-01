@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts/fonts.css">
+<title>Мои сборники — Валерия Мороз</title>
+<meta name="description" content="Сборники Валерии Мороз: растительная еда, которая закрывает дефициты. Печень, железо, растительная молочка, ферментация, мороженое без сахара.">
+<style>
+  :root{
+    --cream:#FAF6EF; --paper:#FFFDF9; --ink:#22301F; --muted:#5E6B58;
+    --green:#2F4A2B; --green-2:#3E5F38; --sage:#E7EDDF; --honey:#F2A93B; --line:#E6DFD2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{position:relative;background:var(--cream);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+
+
+  /* ЛИСТЬЯ НА ФОНЕ */
+  .leaves{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+  .leaves svg{position:absolute;display:block;filter:blur(5px);opacity:.55}
+  .leaves svg.soft{filter:blur(9px);opacity:.42}
+
+  /* HERO */
+  .hero{padding:28px 0 40px}
+  .hero-grid{display:grid;gap:28px;align-items:center}
+  .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .hero h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:56px;line-height:1;margin:14px 0 14px;color:var(--green)}
+  .hero h1 em{font-style:italic;color:var(--honey)}
+  .lead{font-size:18px;color:var(--ink);max-width:520px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--green)}
+  .hero-photo{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 20px 50px -25px rgba(34,48,31,.45)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .jump{display:flex;gap:10px;flex-wrap:wrap}
+  .jump a{text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:14px;background:#A8475F;color:#fff;box-shadow:0 8px 20px -10px rgba(168,71,95,.7);transition:transform .15s ease, background .15s ease}
+  .jump a:hover{background:#933A51;transform:translateY(-1px)}
+
+  /* SECTIONS */
+  section.group{padding:36px 0 8px}
+  .group-head{display:flex;flex-direction:column;gap:2px;margin-bottom:20px}
+  .group-head h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:38px;color:var(--green);line-height:1.05}
+  .group-head span{color:var(--muted);font-size:15px}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:grid;margin-bottom:20px}
+  .card-photo{aspect-ratio:4/3;overflow:hidden;background:var(--sage)}
+  .card-photo img{width:100%;height:100%;object-fit:cover}
+  .card-photo.square{aspect-ratio:1/1}
+  .card-photo.sq{aspect-ratio:1/1}
+  .card-photo.duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;aspect-ratio:1/1}
+  .card-photo.duo img{height:100%;min-height:0}
+  .card-photo.square img{object-position:top}
+  .card-body{padding:24px 22px 26px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-2);background:var(--sage);border-radius:8px;padding:5px 10px}
+  .tag.new{background:var(--honey);color:#3b2a08}
+  .card h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:34px;line-height:1.05;margin:12px 0 12px;color:var(--ink)}
+  .hook{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.3;color:#8E3A50;margin:-2px 0 16px}
+  .proof{font-size:15px;background:var(--sage);border-radius:14px;padding:12px 14px;margin:-4px 0 18px;color:var(--green)}
+  .forwho{font-size:16px;background:var(--cream);border-left:3px solid var(--honey);padding:12px 14px;border-radius:0 12px 12px 0;margin-bottom:16px}
+  .forwho b{color:var(--green)}
+  .label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  ul.inside{list-style:none;display:grid;gap:8px;margin-bottom:20px}
+  ul.inside li{padding-left:26px;position:relative}
+  ul.inside li::before{content:"";position:absolute;left:4px;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--green-2);opacity:.85}
+  .note{font-size:13px;color:var(--muted);margin:-8px 0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none;font-weight:700;font-size:16px;padding:16px 22px;border-radius:16px;background:var(--green);color:#fff;transition:transform .15s ease, background .15s ease}
+  .btn:hover{background:var(--green-2);transform:translateY(-1px)}
+  .btn .arr{font-size:18px}
+
+  /* CLUB */
+  .club{margin:40px 0 20px;background:var(--green);color:#F4F1E8;border-radius:30px;overflow:hidden;display:grid}
+  .club-photo{aspect-ratio:4/5;overflow:hidden}
+  .club-photo img{width:100%;height:100%;object-fit:cover}
+  .club-body{padding:28px 24px 30px}
+  .club .eyebrow{color:#C9D6BE}
+  .club h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:40px;line-height:1.05;margin:10px 0 14px;color:#fff}
+  .club p.lead{color:#E9E5D8;margin-bottom:18px}
+  .club ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+  .club li{padding-left:30px;position:relative}
+  .club li::before{content:"✓";position:absolute;left:4px;top:0;color:var(--honey);font-weight:700}
+  .club .perk{background:rgba(242,169,59,.16);border:1px solid rgba(242,169,59,.5);border-radius:14px;padding:12px 14px;margin-bottom:20px;font-weight:600}
+  .club .btn{background:var(--honey);color:#2a1d05}
+  .club .btn:hover{background:#f5b852}
+
+  /* FOOTER */
+  footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+  .foot-links{display:grid;gap:10px;margin-bottom:22px}
+  .foot-links a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font-weight:600}
+  .disclaimer{font-size:13px;line-height:1.5}
+
+  @media (min-width:820px){
+    .hero{padding:56px 0 56px}
+    .hero-grid{grid-template-columns:1.1fr .9fr;gap:56px}
+    .hero h1{font-size:84px}
+    .card{grid-template-columns:.9fr 1.1fr}
+    .card.flip .card-photo{order:2}
+    .card-photo{aspect-ratio:auto;min-height:100%}
+    .card-body{padding:34px 36px}
+    .btn{width:auto}
+    .club{grid-template-columns:1fr 1fr}
+    .club-photo{aspect-ratio:auto}
+    .club-body{padding:42px 40px}
+    .foot-links{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="leaves" aria-hidden="true">
+  <svg viewBox="0 0 300 420" width="260px" style="top:-30px;left:-50px;transform:rotate(28deg)"><g fill="#7E9A6E"><path d="M150 410 C 148 300, 152 180, 160 10" stroke="#7E9A6E" stroke-width="6" fill="none"/> <ellipse cx="118" cy="340" rx="42" ry="17" transform="rotate(-35 118 340)"/><ellipse cx="190" cy="310" rx="44" ry="18" transform="rotate(30 190 310)"/> <ellipse cx="114" cy="255" rx="44" ry="18" transform="rotate(-30 114 255)"/><ellipse cx="194" cy="225" rx="42" ry="17" transform="rotate(32 194 225)"/> <ellipse cx="120" cy="170" rx="40" ry="16" transform="rotate(-28 120 170)"/><ellipse cx="196" cy="140" rx="38" ry="15" transform="rotate(30 196 140)"/> <ellipse cx="128" cy="92" rx="34" ry="14" transform="rotate(-25 128 92)"/><ellipse cx="190" cy="62" rx="30" ry="13" transform="rotate(28 190 62)"/></g></svg>
+  <svg class="soft" viewBox="0 0 260 360" width="200px" style="top:140px;right:-55px;transform:rotate(-35deg)"><path d="M130 350 C 20 270, 10 120, 130 10 C 250 120, 240 270, 130 350 Z" fill="#9DB38C"/><path d="M130 345 L130 20" stroke="#F7F3EA" stroke-width="5" opacity=".55"/> <path d="M130 120 L80 80 M130 170 L70 130 M130 220 L75 185 M130 270 L85 240 M130 120 L180 80 M130 170 L190 130 M130 220 L185 185 M130 270 L175 240" stroke="#F7F3EA" stroke-width="4" opacity=".45"/></svg>
+  <svg viewBox="0 0 300 420" width="280px" style="top:22%;right:-80px;transform:rotate(-24deg)"><g fill="#6C8A5E"><path d="M150 410 C 148 300, 152 180, 160 10" stroke="#6C8A5E" stroke-width="6" fill="none"/> <ellipse cx="118" cy="340" rx="42" ry="17" transform="rotate(-35 118 340)"/><ellipse cx="190" cy="310" rx="44" ry="18" transform="rotate(30 190 310)"/> <ellipse cx="114" cy="255" rx="44" ry="18" transform="rotate(-30 114 255)"/><ellipse cx="194" cy="225" rx="42" ry="17" transform="rotate(32 194 225)"/> <ellipse cx="120" cy="170" rx="40" ry="16" transform="rotate(-28 120 170)"/><ellipse cx="196" cy="140" rx="38" ry="15" transform="rotate(30 196 140)"/> <ellipse cx="128" cy="92" rx="34" ry="14" transform="rotate(-25 128 92)"/><ellipse cx="190" cy="62" rx="30" ry="13" transform="rotate(28 190 62)"/></g></svg>
+  <svg class="soft" viewBox="0 0 260 360" width="220px" style="top:36%;left:-70px;transform:rotate(40deg)"><path d="M130 350 C 20 270, 10 120, 130 10 C 250 120, 240 270, 130 350 Z" fill="#7E9A6E"/><path d="M130 345 L130 20" stroke="#F7F3EA" stroke-width="5" opacity=".55"/> <path d="M130 120 L80 80 M130 170 L70 130 M130 220 L75 185 M130 270 L85 240 M130 120 L180 80 M130 170 L190 130 M130 220 L185 185 M130 270 L175 240" stroke="#F7F3EA" stroke-width="4" opacity=".45"/></svg>
+  <svg viewBox="0 0 300 420" width="260px" style="top:52%;left:-80px;transform:rotate(18deg)"><g fill="#9DB38C"><path d="M150 410 C 148 300, 152 180, 160 10" stroke="#9DB38C" stroke-width="6" fill="none"/> <ellipse cx="118" cy="340" rx="42" ry="17" transform="rotate(-35 118 340)"/><ellipse cx="190" cy="310" rx="44" ry="18" transform="rotate(30 190 310)"/> <ellipse cx="114" cy="255" rx="44" ry="18" transform="rotate(-30 114 255)"/><ellipse cx="194" cy="225" rx="42" ry="17" transform="rotate(32 194 225)"/> <ellipse cx="120" cy="170" rx="40" ry="16" transform="rotate(-28 120 170)"/><ellipse cx="196" cy="140" rx="38" ry="15" transform="rotate(30 196 140)"/> <ellipse cx="128" cy="92" rx="34" ry="14" transform="rotate(-25 128 92)"/><ellipse cx="190" cy="62" rx="30" ry="13" transform="rotate(28 190 62)"/></g></svg>
+  <svg class="soft" viewBox="0 0 260 360" width="210px" style="top:64%;right:-65px;transform:rotate(-30deg)"><path d="M130 350 C 20 270, 10 120, 130 10 C 250 120, 240 270, 130 350 Z" fill="#6C8A5E"/><path d="M130 345 L130 20" stroke="#F7F3EA" stroke-width="5" opacity=".55"/> <path d="M130 120 L80 80 M130 170 L70 130 M130 220 L75 185 M130 270 L85 240 M130 120 L180 80 M130 170 L190 130 M130 220 L185 185 M130 270 L175 240" stroke="#F7F3EA" stroke-width="4" opacity=".45"/></svg>
+  <svg viewBox="0 0 300 420" width="280px" style="top:78%;right:-85px;transform:rotate(-20deg)"><g fill="#7E9A6E"><path d="M150 410 C 148 300, 152 180, 160 10" stroke="#7E9A6E" stroke-width="6" fill="none"/> <ellipse cx="118" cy="340" rx="42" ry="17" transform="rotate(-35 118 340)"/><ellipse cx="190" cy="310" rx="44" ry="18" transform="rotate(30 190 310)"/> <ellipse cx="114" cy="255" rx="44" ry="18" transform="rotate(-30 114 255)"/><ellipse cx="194" cy="225" rx="42" ry="17" transform="rotate(32 194 225)"/> <ellipse cx="120" cy="170" rx="40" ry="16" transform="rotate(-28 120 170)"/><ellipse cx="196" cy="140" rx="38" ry="15" transform="rotate(30 196 140)"/> <ellipse cx="128" cy="92" rx="34" ry="14" transform="rotate(-25 128 92)"/><ellipse cx="190" cy="62" rx="30" ry="13" transform="rotate(28 190 62)"/></g></svg>
+  <svg class="soft" viewBox="0 0 260 360" width="230px" style="top:90%;left:-70px;transform:rotate(35deg)"><path d="M130 350 C 20 270, 10 120, 130 10 C 250 120, 240 270, 130 350 Z" fill="#9DB38C"/><path d="M130 345 L130 20" stroke="#F7F3EA" stroke-width="5" opacity=".55"/> <path d="M130 120 L80 80 M130 170 L70 130 M130 220 L75 185 M130 270 L85 240 M130 120 L180 80 M130 170 L190 130 M130 220 L185 185 M130 270 L175 240" stroke="#F7F3EA" stroke-width="4" opacity=".45"/></svg>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Валерия Мороз · специалист по питанию и здоровому образу жизни</div>
+      <h1>Мои <em>сборники</em></h1>
+      <p class="lead">Растительная еда, которая закрывает дефициты. Всё собрано по исследованиям и проверено на моей семье: мы 10 лет на здоровом растительном питании.</p>
+      <div class="chips">
+        <span class="chip">🌱 10 лет на здоровом растительном питании</span>
+        <span class="chip">🔬 по исследованиям</span>
+        <span class="chip">🚫 без БАДов «на всякий случай»</span>
+      </div>
+      <nav class="jump">
+        <a href="#health">Гайды по здоровью</a>
+        <a href="#food">Сборники рецептов</a>
+        <a href="#club">Клуб</a>
+      </nav>
+    </div>
+    <div class="hero-photo"><img src="img/hero.jpg" alt="Валерия Мороз с растительным боулом на кухне"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ЗДОРОВЬЕ -->
+  <section class="group" id="health">
+    <div class="group-head"><h2>Гайды по здоровью</h2></div>
+
+    <article class="card">
+      <div class="card-photo"><img src="img/liver.jpg" alt="Тарелка с розовым свекольным хумусом и авокадо" loading="lazy" style="object-position:center 55%"></div>
+      <div class="card-body">
+        <span class="tag">Гайд + меню на 2 недели</span>
+        <h3>Здоровая печень</h3>
+        <p class="hook">Печени не нужны чистки и тюбажи. Ей нужна правильная тарелка — каждый день.</p>
+        <p class="forwho"><b>Для кого:</b> на УЗИ «жировые изменения» или гепатоз, повышены печёночные показатели, тяжесть после еды — и хочется помочь печени едой, без экстрима.</p>
+        <div class="label">Что внутри</div>
+        <ul class="inside">
+          <li>Меню на 2 недели, расписанное по дням: открыли и повторили</li>
+          <li>Рецепты из обычных доступных продуктов, без экзотики</li>
+          <li>Какие продукты нагружают печень, а какие поддерживают, и почему</li>
+          <li>Бонусы: какие анализы сдать, тарелка для печени, трекер на 30 дней</li>
+        </ul>
+        <p class="proof">💚 Так питались мы, когда у мужа нашли жировой гепатоз 2 степени. Через 3 недели УЗИ его уже не показало.</p>
+        <p class="note">⚠️ Если есть камни в желчном или серьёзный диагноз — сначала к врачу. Питание работает в дополнение к лечению.</p>
+        <a class="btn" href="https://t.me/plant_based_recipes_bot?start=liver_site">Хочу «Здоровую печень» <span class="arr">→</span></a>
+      </div>
+    </article>
+
+    <article class="card flip">
+      <div class="card-photo square"><img src="img/iron.jpg" alt="Железный справочник: Валерия с гранатом" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">Справочник</span>
+        <h3>Железный справочник</h3>
+        <p class="hook">Железо есть в растениях. Главное — чтобы оно усваивалось. Покажу, как собрать такую тарелку.</p>
+        <p class="forwho"><b>Для кого:</b> устаёте с самого утра, выпадают волосы, мёрзнут руки, а ферритин «на нижней границе».</p>
+        <div class="label">Что внутри</div>
+        <ul class="inside">
+          <li>Какие анализы сдать, как подготовиться и как читать цифры</li>
+          <li>10 правил, чтобы железо из еды усваивалось, и «железные пары» с витамином C</li>
+          <li>16 моих тарелок с видео, железные смузи, меню на 7 дней и список покупок</li>
+          <li>Мифы о железе: гранат, гречка, шпинат и «без мяса нет железа»</li>
+          <li>Отдельно для женщин: месячные, беременность, ГВ, менопауза</li>
+          <li>Бонусы: чек-лист анализов, «железные пары», трекер на 30 дней</li>
+        </ul>
+        <p class="proof">💚 Мой железодефицит ушёл на растительной тарелке, собранной правильно.</p>
+        <p class="note">⚠️ Справочник не заменяет врача.</p>
+        <a class="btn" href="https://t.me/plant_based_recipes_bot?start=iron_site">Хочу «Железный справочник» <span class="arr">→</span></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ЕДА -->
+  <section class="group" id="food">
+    <div class="group-head"><h2>Сборники рецептов</h2><span>без молочки и сахара</span></div>
+
+    <article class="card">
+      <div class="card-photo"><img src="img/milk.jpg" alt="Банка ягодного растительного йогурта" loading="lazy" style="object-position:center 55%"></div>
+      <div class="card-body">
+        <span class="tag new">Новинка</span>
+        <h3>Растительная молочка</h3>
+        <p class="hook">Сырники, сметана к борщу, бутерброд с сыром, йогурт на завтрак — всё это остаётся в вашей жизни. Просто без молока.</p>
+        <p class="forwho"><b>Для кого:</b> молочка не подходит или вы от неё отказались, а без сыра, сметаны и йогурта жизнь не та.</p>
+        <div class="label">Что внутри</div>
+        <ul class="inside">
+          <li>Сыры: сливочные, творожные, мягкие и плотные</li>
+          <li>Сметана, творог и сливочные соусы</li>
+          <li>Йогурты на живых пробиотиках и домашнее молоко из орехов и бобовых</li>
+          <li>Десерты без молока и яиц</li>
+          <li>Пошаговые видео: видно консистенцию и момент, когда сыр готов</li>
+        </ul>
+        <p class="proof">💚 Собирала эти рецепты пару лет и постоянно готовлю их для семьи. Вкус не отличить от привычного — без лактозы, казеина и холестерина.</p>
+        <a class="btn" href="https://t.me/plant_based_recipes_bot?start=milk_site">Хочу «Растительную молочку» <span class="arr">→</span></a>
+      </div>
+    </article>
+
+    <article class="card flip">
+      <div class="card-photo sq"><img src="img/ferment.jpg" alt="Валерия с банками квашеных яблок и томатов" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">3 сборника · 53 рецепта</span>
+        <h3>Живая еда</h3>
+        <p class="hook">Хрустящие огурчики, мочёные яблоки и пузырящиеся лимонады — живые, домашние, без уксуса.</p>
+        <p class="forwho"><b>Для кого:</b> хотите больше пользы для кишечника, яркого вкуса и натуральных пузырьков вместо сладкой газировки.</p>
+        <div class="label">Что внутри</div>
+        <ul class="inside">
+          <li>16 банок овощей: огурцы, квашеная капуста, свёкла, морковь, томаты черри, цветная капуста</li>
+          <li>15 банок фруктов: мочёные яблоки, груши, сливы, инжир, айва, лимоны</li>
+          <li>22 рецепта напитков: камбуча, имбирный жук, тепаче, ягодные лимонады, тархун</li>
+          <li>Без уксуса, стерилизации и консервантов: соль, вода, овощи и немного терпения</li>
+          <li>Каждый рецепт — на двух страницах, повторить просто</li>
+        </ul>
+        <a class="btn" href="https://t.me/plant_based_recipes_bot?start=ferment_site">Хочу «Живую еду» <span class="arr">→</span></a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-photo"><img src="img/icecream.jpg" alt="Растительное мороженое без сахара" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">33 рецепта</span>
+        <h3>Растительное мороженое</h3>
+        <p class="hook">Как пломбир из детства — только без сахара, молока и пальмового масла.</p>
+        <p class="forwho"><b>Для кого:</b> вы читаете состав мороженого в магазине и ставите пачку обратно. А детям брать вообще страшно.</p>
+        <div class="label">Что внутри</div>
+        <ul class="inside">
+          <li>Сорбеты, кремовые «как пломбир» и шоколадные эскимо</li>
+          <li>Слоёные, белковые и замороженные торты</li>
+          <li>Без сахара, молока и яиц</li>
+          <li>Не нужна мороженица: только блендер и морозилка</li>
+          <li>Видео к каждому рецепту — готовим своими руками</li>
+        </ul>
+        <p class="proof">💚 Шесть лет готовим такое мороженое для своей семьи. В сборник вошло только то, что получилось идеально.</p>
+        <a class="btn" href="https://t.me/plant_based_recipes_bot?start=icecream_site">Хочу мороженое <span class="arr">→</span></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- КЛУБ -->
+  <section class="club" id="club">
+    <div class="club-photo"><img src="img/club.jpg" alt="Валерия Мороз в поварском кителе у кнопок YouTube" loading="lazy" style="object-position:center 20%"></div>
+    <div class="club-body">
+      <div class="eyebrow">Главное, что я делаю каждый день</div>
+      <h2>Клуб «Осознанное питание»</h2>
+      <p class="lead">Сборник даёт рецепты. Клуб даёт привычку: каждый день вы едите растения вкусно и без дефицитов — вместе со мной.</p>
+      <ul>
+        <li>Каждое утро — моя тарелка здоровья с рецептом</li>
+        <li>Разбираю ваши тарелки и подсказываю, что добавить</li>
+        <li>Ответы на вопросы по будням</li>
+        <li>База знаний по науке и база рецептов</li>
+        <li>Праздничные сборники — бесплатно</li>
+      </ul>
+      <div class="perk">🎁 Участникам клуба — скидка 50% на все сборники</div>
+      <a class="btn" href="https://t.me/plant_based_recipes_bot?start=club_site">Вступить в клуб <span class="arr">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://t.me/+2apubfZftqhmODNi">📢 Бесплатный Telegram-канал с рецептами <span>→</span></a>
+      <a href="https://valeriamoroz.com/">🩺 Личное ведение по здоровью <span>→</span></a>
+    </div>
+    <p class="disclaimer">Все сборники приходят в закрытом Telegram-канале через бота. Материалы основаны на исследованиях и не заменяют консультацию врача. © Валерия Мороз, @plantbased.pp</p>
+  </div>
+</footer>
+
+</body>
+</html>
